@@ -1,0 +1,6 @@
+#python main.py --num_clients 100 --dataset mnist --fusion fedavg --training_round 10 --local_epochs 3 --optimizer sgd --batch_size 64 --regularization 1e-5
+#python main.py --num_clients 100 --dataset mnist --fusion dual_defense --training_round 20 --local_epochs 5 --batch_size 64 --attacker_strategy model_poisoning_ipm --attack_start_round 10 --attacker_ratio 0.3 --epsilon 0.01
+python main.py -d mvtec_ad --partition_type category -f fedavg -tr 50 -le 2 -bs 32 --eval_interval 1 --num_workers 4 --device cuda
+python main.py --num_clients 100 --dataset fmnist --fusion clipping_median --training_round 80 --local_epochs 5 --batch_size 64 --attacker_strategy gaussian --attack_start_round 40 --attacker_ratio 0.3 --epsilon 0.01
+python main.py --num_clients 15 -d mvtec_ad --partition_type category -f dual_defense --attacker_strategy gaussian --attacker_ratio 0.2 --attack_start_round 20 --epsilon 0.01 -tr 50 -le 1 -bs 64 --eval_interval 1 --num_workers 2 --device cuda
+python main.py -d mvtec_ad --partition_type category -f dual_defense --method svdd --svdd_embedding_dim 128 --attacker_strategy gaussian --attacker_ratio 0.2 --attack_start_round 20 --epsilon 0.01 -tr 50 -le 1 -bs 64 --eval_interval 1 --num_workers 2 --device cuda
